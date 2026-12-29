@@ -24,16 +24,56 @@ LLM agents are great at reasoning but dangerous when executing. DeclarAgent give
 
 ## Installation
 
-> **Requires [Go](https://go.dev/dl/).** This project is currently only tested on macOS.
+### Option A: Pre-built Binary (macOS, Linux, Windows — no Go required)
+
+Download the latest binary from [GitHub Releases](https://github.com/shiehn/DeclarAgent/releases/latest):
+
+**macOS (Apple Silicon):**
+```bash
+curl -fsSL -o declaragent https://github.com/shiehn/DeclarAgent/releases/latest/download/declaragent-darwin-arm64
+chmod +x declaragent
+sudo mv declaragent /usr/local/bin/
+declaragent --help
+```
+
+**macOS (Intel):**
+```bash
+curl -fsSL -o declaragent https://github.com/shiehn/DeclarAgent/releases/latest/download/declaragent-darwin-amd64
+chmod +x declaragent
+sudo mv declaragent /usr/local/bin/
+declaragent --help
+```
+
+**Linux (x86_64 — use `arm64` for ARM64):**
+```bash
+curl -fsSL -o declaragent https://github.com/shiehn/DeclarAgent/releases/latest/download/declaragent-linux-amd64
+chmod +x declaragent
+sudo mv declaragent /usr/local/bin/
+declaragent --help
+```
+
+**Windows (PowerShell):**
+```powershell
+Invoke-WebRequest -Uri https://github.com/shiehn/DeclarAgent/releases/latest/download/declaragent-windows-amd64.exe -OutFile declaragent.exe
+# Move declaragent.exe to a directory on your PATH, then verify:
+.\declaragent.exe --help
+```
+
+### Option B: Install from Source with Go
+
+> **Requires [Go 1.25+](https://go.dev/dl/).**
 
 ```bash
 go install github.com/shiehn/declaragent@latest
+
+# Ensure Go's bin directory is on your PATH
+export PATH="$PATH:$(go env GOPATH)/bin"
 
 # Verify
 declaragent --help
 ```
 
-> **Platform note:** Linux should work out of the box (the codebase uses `sh -c` with no OS-specific code). Windows requires WSL or a similar POSIX-compatible shell.
+> **Platform note:** Tested on macOS, Linux, and Windows via CI. On Windows, plans using POSIX shell syntax automatically use `sh` from `PATH` or Git for Windows when installed (or WSL), falling back to `cmd /C` if no `sh.exe` is found.
 
 ## Quick Start
 
